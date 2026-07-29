@@ -1,0 +1,118 @@
+.head{
+  text-align: center;
+  color: darkred;
+  padding: 20px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 40px;
+}
+.card-items{
+  background-color: aqua;
+  height: 200px;
+  width:250px;
+  text-align: center;
+  padding-top: 40px;
+  border-radius: 40px;
+  margin: 10px;
+}
+
+.items{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 2em;
+}
+
+.background-card{
+  background-color: chartreuse;
+}
+
+/* fetch */
+.image{
+  width:150px;
+  height:180px;
+  object-fit:contain;
+  border:3px solid RoyalBlue;
+  border-radius:10px;
+  padding:10px;
+  background-color:Lavender;
+  transition:0.3s;
+}
+
+.image:hover{
+  border-color:Orange;
+  background-color:LightYellow;
+  transform:scale(1.05);
+}
+
+.title{
+  width:100%;
+  text-align:center;
+  overflow-wrap:break-word;
+  font-size:medium;
+  font-weight:bold;
+  color: black;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.card{
+    width:220px;
+    text-align:center;
+}
+.price{
+  font-size:20px;
+  font-weight:bold;
+  color:LightCoral;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.category{
+  font-size:16px;
+  font-weight:bold;
+  color:olive;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.new{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:20px;
+  padding:20px;
+  background-color:AliceBlue;
+}
+
+.cart-btn{
+    background-color: Orange;
+    color: White;
+    padding: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.cart-btn:hover{
+    background-color: DarkOrange;
+}
+
+.buy-btn{
+    background-color: LimeGreen;
+    color: White;
+    padding: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.buy-btn:hover{
+    background-color: Green;
+}
+
+
+/* Nav css */
+.Nav{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  color:darkolivegreen;
+  height: 100px;
+  align-items: center;
+  list-style-type: none;
+}
