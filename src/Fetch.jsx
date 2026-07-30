@@ -1,69 +1,64 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Fetch = () => {
-    const [data,setdata]=useState([])
-    const [loading,setloading]=useState()
-    const [error,seterror]=useState(null)
-    useEffect(()=>{
-        fetch('https://fakestoreapi.com/products')
-        .then((res)=>res.json())
-        .then((data)=>{setdata(data) 
-            console.log(data)
-             setloading(false)
-            
-        })
-        .catch((err)=>{console.log("something is worng in Api")
-            seterror("something is wrong in api")
-        })
-    },[])
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-    const addproducts=()=>{
-        const product={
-    "userId": 1,
-    "id": 101,
-    "title": "We are using post method to craete the data",
-    "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetch("https://fakestoreapi.com/products")
+      .then((res) => res.json())
+      .then((data) => {
+        setProducts(data);
+        setLoading(false);
+      })
+      .catch(() => {
+        setError("Failed to fetch products.");
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return <h2 style={{ textAlign: "center" }}>Loading...</h2>;
   }
-  fetch("https://jsonplaceholder.typicode.com/posts",{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(product)
-  }).then((res)=>res.json())
-  .then((data)=>setdata((prev)=>[...prev,data]))
-    }
-    if(loading){
-       return(
-        <p>Loading.......</p>
-       )
-    }
 
-    if(error){
-      return(
-        <p>{error}</p>
-      )
-    }
+  if (error) {
+    return <h2 style={{ textAlign: "center", color: "red" }}>{error}</h2>;
+  }
 
   return (
-    <div className='new'>
-        <h1>Products </h1>
-        {
-            data.map((p)=>{
-               return (
-               <div className="card" key={p.id}> 
-               <img className="image"src={p.image}/>
-                <h1 className="title">{p.title}</h1> 
-                <h1 className='price'>{p.price}</h1>
-                <h1 className='category'>{p.category}</h1>
-                {/* //<h1>_________________</h1> */}
-                <button className="cart-btn">Add to Cart</button>
-                <button className="buy-btn">Buy Now</button>
-                </div>
-               );
-            })
-        }
-        <button onClick={addproducts}>add</button>
-    </div>
-  )
-}
+    <div className="new">
+      {products.map((product) => {
+        const { id, title, price, image, category } = product;
 
-export default Fetch
+        return (
+          <div className="card" key={id}>
+            <img
+              src={image}
+              alt={title}
+              className="image"
+            />
+
+            <h3 className="title">{title}</h3>
+
+            <h2 className="price">${price}</h2>
+
+            <p className="category">{category}</p>
+
+            <button
+              className="buy-btn"
+              onClick={() => navigate(`/product/${id}`)}
+            >
+              Buy
+            </button>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+export default Fetch;

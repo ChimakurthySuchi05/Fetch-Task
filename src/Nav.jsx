@@ -1,48 +1,25 @@
-import React from "react";
 import { Link } from "react-router-dom";
 
-const Nav = () => {
+function Nav() {
   return (
-    <nav>
-      <ul
-        style={{
-          display: "flex",
-          gap: "30px",
-          listStyle: "none",
-          justifyContent: "center",
-          padding: "20px",
-          backgroundColor: "olive",
-        }}
-      >
+    <nav className="navbar">
+      <h2>FakeStore</h2>
+
+      <ul>
         <li>
-          <Link
-            to="/"
-            style={{ color: "white", textDecoration: "none" }}
-          >
-            Home
-          </Link>
+          <Link to="/">Home</Link>
         </li>
 
         <li>
-          <Link
-            to="/product"
-            style={{ color: "white", textDecoration: "none" }}
-          >
-            Product
-          </Link>
+          <Link to="/product">Products</Link>
         </li>
 
         <li>
-          <Link
-            to="/contact"
-            style={{ color: "white", textDecoration: "none" }}
-          >
-            Contact Me
-          </Link>
+          <Link to="/contact">Contact</Link>
         </li>
       </ul>
     </nav>
   );
-};
+}
 
 export default Nav;
